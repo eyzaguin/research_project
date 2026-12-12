@@ -1,1 +1,195 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 10 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A10</span><span>12-assignment project guide</span></div><h1>Ethics &amp; accessibility</h1><p class="assignment-summary">Make responsible, inclusive choices visible.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Design for people, not just screens.</h2></div><div class="assignment-copy"><p>Evaluate privacy, consent, bias, fairness, color, language, and access. Identify who could be excluded by the data or the design, then make the project more responsible.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-09.html">← Previous</a><a href="assignment-11.html">Next assignment →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 10 | Experimental Results</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assignment-10.js"></script>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A10</span><span>Experimental results</span></div>
+      <h1>Multiple-model <em>comparison</em></h1>
+      <p class="assignment-summary">Actual test-set results and five visualizations comparing twelve machine-learning models, a repeated Random Forest run, and two baselines on the 50-track Spotify dataset.</p>
+    </section>
+
+    <section class="assignment-content">
+      <div>
+        <p class="eyebrow">Experimental setup</p>
+        <h2>One dataset. One fair grouped split.</h2>
+      </div>
+      <div class="assignment-copy">
+        <p>The attached Assignment 7 notebook evaluates numerical popularity for 50 tracks from <code>top50.csv</code>. It maps the audio and genre fields, creates a track-ID column, and uses an 80/20 <code>GroupShuffleSplit</code> so no track appears in both partitions.</p>
+        <p>Models are compared on the same held-out test set using MAE, RMSE, R², and training time. Lower error metrics and higher R² indicate better performance.</p>
+        <div class="detail-rule"></div>
+        <p class="detail-label">40 training records · 10 test records<br>Random state 42 · 15 model entries</p>
+      </div>
+    </section>
+
+    <section class="experiment-summary" aria-labelledby="summary-title">
+      <div class="experiment-heading">
+        <p class="eyebrow">1. Quantitative results</p>
+        <h2 id="summary-title">The proposed method ranked first.</h2>
+        <p id="results-status" role="status" aria-live="polite">Loading verified model results…</p>
+      </div>
+
+      <div class="results-callouts">
+      <article><span>Best RMSE</span><strong id="best-rmse">—</strong><small>Popularity points</small></article>
+        <article><span>Best R²</span><strong id="best-r2">—</strong><small>Explained variation</small></article>
+        <article><span>Best MAE</span><strong id="best-mae">—</strong><small>Popularity points</small></article>
+        <article><span>Models compared</span><strong id="model-count">—</strong><small>13 named models + 2 baselines</small></article>
+      </div>
+
+      <div class="model-results-wrap">
+        <table class="model-results-table" id="model-results-table">
+          <caption>Ranked test-set regression results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model</th>
+              <th scope="col">MAE ↓</th>
+              <th scope="col">RMSE ↓</th>
+              <th scope="col">R² ↑</th>
+              <th scope="col">Training time (s)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="data-visualization-section" aria-labelledby="visualization-title">
+      <div class="results-heading">
+        <p class="eyebrow">2. Data visualization and analysis</p>
+        <h2 id="visualization-title">Five views of the experimental evidence</h2>
+        <p>Each figure uses the final model metrics from the attached Assignment 7 notebook. No predictions are simulated or visually fabricated.</p>
+      </div>
+
+      <figure class="experimental-figure">
+        <div class="figure-heading">
+          <span>Figure 1 · Bar graph</span>
+          <h3>Test RMSE by model</h3>
+        </div>
+        <div id="rmse-bar-chart" class="svg-chart" role="img" aria-label="Horizontal bar graph comparing test RMSE by model"></div>
+        <figcaption><strong>Figure 1.</strong> Test RMSE for every evaluated model. Lower values indicate more accurate popularity predictions.</figcaption>
+      </figure>
+      <p class="graph-analysis"><strong>Analysis:</strong> Figure 1 compares test RMSE across the notebook’s 15 model entries. Decision Tree has the lowest RMSE at 3.2039, followed closely by Extra Trees at 3.3198 and Ridge Regression at 3.3232. Polynomial Regression is the weakest at 7.2364. Although Support Vector Regression has the lowest MAE at 2.6042, Decision Tree remains the best overall model because it also has the highest R² and one of the lowest MAE values.</p>
+
+      <figure class="experimental-figure">
+        <div class="figure-heading">
+          <span>Figure 2 · Scatter plot</span>
+          <h3>Error and explained variation</h3>
+        </div>
+        <div id="metric-scatter-chart" class="svg-chart scatter-chart" role="img" aria-label="Scatter plot comparing test RMSE and R-squared across models"></div>
+        <figcaption><strong>Figure 2.</strong> Each point represents one model; x-axis is test RMSE and y-axis is test R².</figcaption>
+      </figure>
+      <p class="graph-analysis"><strong>Analysis:</strong> Figure 2 examines RMSE and R² simultaneously for all entries. Decision Tree occupies the strongest region with RMSE 3.2039 and R² 0.2852. Extra Trees and Ridge Regression follow with R² values near 0.23, while Polynomial Regression appears in the weakest region with negative R² −2.6466 and high RMSE. The inverse relationship is visible because models with lower test error generally explain more variation, although MAE provides additional evidence for judging each model.</p>
+
+      <figure class="experimental-figure">
+        <div class="figure-heading">
+          <span>Figure 3 · Heatmap</span>
+          <h3>Relative model metric profile</h3>
+        </div>
+        <div id="metric-heatmap" class="svg-chart heatmap-chart" role="img" aria-label="Heatmap of relative MAE, RMSE, and R-squared model profiles"></div>
+        <figcaption><strong>Figure 3.</strong> Relative ranks across MAE, RMSE, and R². Lower numeric rank indicates stronger performance within each metric.</figcaption>
+      </figure>
+      <p class="graph-analysis"><strong>Analysis:</strong> Figure 3 compares ranks across MAE, RMSE, and R². Decision Tree ranks first in RMSE and R² and second in MAE, producing a consistent profile. Support Vector Regression ranks first in MAE but much lower in RMSE and R², which demonstrates why RMSE and R² are also important. Ridge and the tree ensembles maintain relatively strong positions across all three metrics, while the baselines and Polynomial Regression rank near the bottom.</p>
+
+      <figure class="experimental-figure">
+        <div class="figure-heading">
+          <span>Figure 4 · Line graph</span>
+          <h3>Training cost versus test RMSE</h3>
+        </div>
+        <div id="cost-line-chart" class="svg-chart scatter-chart" role="img" aria-label="Line graph of training time and test RMSE across models"></div>
+        <figcaption><strong>Figure 4.</strong> Models ordered by measured training time, with test RMSE shown on the vertical axis.</figcaption>
+      </figure>
+      <p class="graph-analysis"><strong>Analysis:</strong> Figure 4 connects predictive accuracy with measured training cost. Decision Tree trained in 0.0151 seconds and achieved the lowest RMSE. Ridge Regression took 0.0141 seconds and was close at 3.3232 RMSE, making it a fast alternative. The full Random Forest run took 0.1758 seconds while Extra Trees took 0.1319 seconds, but neither improved on Decision Tree. These timing values are hardware-dependent and also reflect the small 40-record training partition.</p>
+
+      <figure class="experimental-figure">
+        <div class="figure-heading">
+          <span>Figure 5 · Box plot</span>
+          <h3>Distribution of test RMSE across models</h3>
+        </div>
+        <div id="rmse-boxplot" class="svg-chart box-chart" role="img" aria-label="Box plot of test RMSE across fifteen model entries"></div>
+        <figcaption><strong>Figure 5.</strong> Distribution of the fifteen model-level test RMSE values. The box marks the interquartile range and the line marks the median.</figcaption>
+      </figure>
+      <p class="graph-analysis"><strong>Analysis:</strong> Figure 5 summarizes model-level test RMSE rather than repeated cross-validation folds. The lower values cluster near 3.2–3.4, and the median is approximately 3.5994. Polynomial Regression creates a clear high-error tail at 7.2364, while Decision Tree is near the minimum at 3.2039. With only ten test records, this plot shows model comparison variability but does not provide statistical confidence intervals.</p>
+    </section>
+
+    <section class="discussion-section" aria-labelledby="discussion-title">
+      <div class="discussion-heading">
+        <p class="eyebrow">3. Discussion</p>
+        <h2 id="discussion-title">Accuracy, interpretability, and limitations</h2>
+      </div>
+      <div class="discussion-grid">
+        <article>
+          <h3>Best-performing model</h3>
+          <p>Decision Tree has the lowest RMSE at 3.2039, the highest R² at 0.2852, and MAE 2.7278. The result is consistent with the notebook’s best-model summary.</p>
+        </article>
+        <article>
+          <h3>How it compares</h3>
+          <p>Extra Trees and Ridge Regression are close competitors at approximately 3.32 RMSE. Ridge offers a faster, simpler model, while Decision Tree provides better explained variation on this test split.</p>
+        </article>
+        <article>
+          <h3>Supporting the objective</h3>
+          <p>The results show that nonlinear and regularized approaches can outperform the simple baselines for this sample. The 50-track dataset is too small to establish that a Decision Tree will generalize better outside this split.</p>
+        </article>
+        <article>
+          <h3>Weaknesses</h3>
+          <p>The experiment uses one grouped 40/10 split and several mean-based features created during mapping. Missing random split uncertainty and real-world exposure variables limit broad conclusions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="paper-algorithm-section" aria-labelledby="paper-title">
+      <p class="eyebrow">4. Research paper integration</p>
+      <h2 id="paper-title">Experimental Results and Data Visualization</h2>
+      <article>
+        <h3>Experimental Procedure</h3>
+        <p>The attached notebook loads 50 records from top50.csv, maps 21 genres and ten numeric or categorical fields, and creates a track ID from the source index. The 80/20 GroupShuffleSplit with random state 42 produces 40 training records and 10 test records with no track-ID overlap.</p>
+      </article>
+      <article>
+        <h3>Model Evaluation</h3>
+        <p>Decision Tree achieved MAE 2.7278, RMSE 3.2039, and R² 0.2852. Extra Trees achieved MAE 2.7286, RMSE 3.3198, and R² 0.2325. Ridge Regression achieved MAE 2.9109, RMSE 3.3232, and R² 0.2309. Support Vector Regression achieved the lowest MAE of 2.6042 but RMSE 3.6142 and R² 0.0904. The table presents all 15 final entries, including a second Random Forest run.</p>
+      </article>
+      <article>
+        <h3>Conclusions</h3>
+        <p>The results support Decision Tree as the best-performing method in this notebook according to RMSE and R². The advantage over Extra Trees and Ridge is small, and the ten-record test set limits generalization. Future work should use repeated cross-validation, confidence intervals, more records, and model-specific tuning before making broader claims.</p>
+      </article>
+    </section>
+
+    <section class="data-sources" aria-labelledby="sources-title">
+      <p class="eyebrow">Reproducibility</p>
+      <h2 id="sources-title">Files used for the experiment</h2>
+      <div class="implementation-links">
+        <a href="assignment-10-results.json" download>Notebook results <span>assignment-10-results.json</span></a>
+        <a href="Assignment_07_Spotify_Machine_Learning (1).ipynb" download>Attached notebook <span>Assignment 7 source</span></a>
+      </div>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-09.html">← Previous</a>
+      <a href="assignment-11.html">Next assignment →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>

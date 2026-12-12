@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 11 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A11</span><span>12-assignment project guide</span></div><h1>Write paper</h1><p class="assignment-summary">Shape the argument and method in prose.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Give the analysis an argument.</h2></div><div class="assignment-copy"><p>Draft the research paper’s structure, method, findings, and discussion. Connect the visual work to a written argument that readers can follow and evaluate.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-10.html">← Previous</a><a href="assignment-12.html">Next assignment →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 11 | Conclusion and References</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A11</span><span>Conclusion and references</span></div>
+      <h1>Complete the <em>research argument</em></h1>
+      <p class="assignment-summary">A consistent conclusion, 25 verified IEEE references, and citations aligned with the measured experimental results.</p>
+    </section>
+
+    <section class="assignment-content">
+      <div>
+        <p class="eyebrow">Conclusion</p>
+        <h2>Return to the research objective.</h2>
+      </div>
+      <div class="assignment-copy">
+        <p>The research task was to determine whether machine-learning models can predict a numerical popularity score from Spotify audio features and genre metadata. The study emphasized fair comparison, repeated model names, and explicit test-set metrics.</p>
+        <div class="detail-rule"></div>
+        <p class="detail-label">Dataset · 50 tracks<br>40 training / 10 test records<br>Random state 42</p>
+      </div>
+    </section>
+
+    <section class="conclusion-paper" aria-labelledby="conclusion-title">
+      <p class="eyebrow">Research paper section · conclusion</p>
+      <h2 id="conclusion-title">Conclusion</h2>
+
+      <article>
+        <p>This project investigated music popularity prediction using Spotify track attributes and the 50-record <code>top50.csv</code> dataset. The research problem was the difficulty of estimating a numerical popularity score when success depends on measurable audio characteristics, genre context, and factors that are not captured by track metadata [1]–[5]. Previous work has used audio features and machine-learning models to predict or explain song popularity, while related research has shown that success can also reflect cultural and social dynamics [16]–[18]. This study therefore treated prediction as an associative modeling task rather than as evidence of causation.</p>
+
+        <p>Recent and earlier studies cover popularity prediction with Spotify audio features, genre stratification, clustering, and model blending across diverse datasets [6]–[15]. These studies support the use of cross-model comparison and motivate testing several regularized, linear, tree-based, neighbor-based, and kernel-based approaches rather than assuming that one model family is sufficient [9]–[14].</p>
+
+        <p>The notebook implemented the comparison with a grouped 80/20 split: 40 tracks were assigned to training and 10 to testing using <code>GroupShuffleSplit</code> and random state 42. The final comparison evaluated Decision Tree, Extra Trees, Ridge, Random Forest, Gradient Boosting, K-Neighbors, Support Vector Regression, XGBoost, Elastic Net, Lasso, Linear Regression, Polynomial Regression, and both training-mean and genre-mean baselines [19]–[22]. The tree and ensemble approaches are grounded in established machine-learning methods, including random forests and gradient boosting, while ridge, lasso, elastic net, and support vector methods represent regularized or margin-based alternatives [19]–[22], [25]. Related recent studies also compare Random Forest and boosting models on Spotify track data [23], [24].</p>
+
+        <p>The Decision Tree achieved the strongest overall result in the final notebook table. It produced MAE 2.7278, RMSE 3.2039, and R² 0.2852. Extra Trees was the next closest model by RMSE at 3.3198, followed by Ridge Regression at 3.3232. Random Forest produced RMSE 3.3327 and R² 0.2265. Support Vector Regression produced the lowest MAE, 2.6042, but it had a higher RMSE of 3.6142 and a lower R² of 0.0904. These results show that the lowest MAE did not correspond to the lowest RMSE or highest R², making the choice of evaluation metric important [24].</p>
+
+        <p>The Decision Tree is therefore the recommended model for this specific 40-record training and 10-record testing experiment. Its interpretability, low measured training time of 0.0151 seconds, and best RMSE/R² combination make it a practical baseline for a small dataset [19]. Ridge and Extra Trees remain close alternatives, and their margins over the Decision Tree should not be interpreted as a universal ranking. Recent music-popularity research similarly emphasizes model comparison, feature importance, and transparent evaluation rather than relying on a single error measure [1]–[5].</p>
+
+        <p>The main practical implication is that a small, interpretable model can outperform more complex alternatives when the sample is limited. Decision trees expose simple testable rules, while ridge regression reduces coefficient instability and extra-trees/random-forest methods can capture nonlinear relationships [19]–[23]. However, popularity is not determined exclusively by audio measurements. Artist recognition, playlist placement, release timing, marketing, and cultural context can influence popularity and were absent from this sample [16]–[18]. The assigned 50-track dataset also does not support population-level claims about Spotify or the music industry.</p>
+
+        <p>The principal limitation is the very small test set. One grouped 40/10 split cannot provide confidence intervals or reliable repeated-run uncertainty. The dataset may also contain idiosyncratic genre and popularity patterns, and the notebook creates several fallback values, including missing instrumentalness and explicit status. Model timing is hardware-dependent, and the second Random Forest result was displayed separately from the first model-run result even though both returned the same metrics.</p>
+
+        <p>Future work should increase the sample size, use repeated or stratified cross-validation, report confidence intervals, tune hyperparameters, and test the models on tracks from later time periods. A future study should include artist-level features, release dates, playlist exposure, and streaming-history variables when permitted. It should also evaluate feature importance and residual errors by genre, test calibration, and use a held-out final test set that does not overlap any track in the development process [1]–[5]. These extensions would address the current small-sample limitation and improve confidence in practical deployment.</p>
+      </article>
+    </section>
+
+    <section class="references-paper" aria-labelledby="references-title">
+      <p class="eyebrow">References · IEEE format</p>
+      <h2 id="references-title">References</h2>
+      <ol>
+        <li>L. Qiu, P. Wang, J. Zhao, H. Zhang, and M. Wang, “Bayesian-optimized ensemble learning for music popularity prediction with Shapley-based interpretability,” <em>Mathematics</em>, vol. 14, no. 6, art. 946, Mar. 2026, doi: <a href="https://doi.org/10.3390/math14060946" target="_blank" rel="noreferrer">10.3390/math14060946</a>.</li>
+        <li>A. G. Ayobami and E. Udoh, “Music popularity prediction platform,” in <em>Proc. 2025 IEEE Int. Conf. Technology Management, Operations and Decisions (ICTMOD)</em>, 2025, pp. 1–8, doi: <a href="https://doi.org/10.1109/ICTMOD66732.2025.11371784" target="_blank" rel="noreferrer">10.1109/ICTMOD66732.2025.11371784</a>.</li>
+        <li>H. Oh, Y. Kim, S. Son, and H. Lee, “Genre-based music popularity prediction based on machine learning,” <em>J. Korean Data and Information Science Society</em>, vol. 36, no. 3, pp. 395–406, May 2025, doi: <a href="https://doi.org/10.7465/jkdi.2025.36.3.395" target="_blank" rel="noreferrer">10.7465/jkdi.2025.36.3.395</a>.</li>
+        <li>S. Joshi, N. Gupta, and R. Mahajan, “Innovative tunes: Utilizing machine learning for predicting Spotify music popularity based on audio features,” in <em>Proc. Cognitive Computing and Cyber Physical Systems</em>, Springer, 2025, pp. 279–295, doi: <a href="https://doi.org/10.1007/978-3-031-77075-3_23" target="_blank" rel="noreferrer">10.1007/978-3-031-77075-3_23</a>.</li>
+        <li>T. Shil, S. Afrin, N. Hossain, P. Saha, P. Maitra, and M. Anwar, “Predicting song popularity by analyzing audio features of Spotify Bengali tracks across diverse genres,” in <em>Proc. 2025 Int. Conf. Electrical, Computer and Communication Engineering (ECCE)</em>, Chittagong, Bangladesh, Feb. 2025, pp. 1–6, doi: <a href="https://doi.org/10.1109/ECCE64574.2025.11013466" target="_blank" rel="noreferrer">10.1109/ECCE64574.2025.11013466</a>.</li>
+        <li>Z. Xing, “Popularity prediction of music by machine learning models,” <em>Highlights in Science, Engineering and Technology</em>, vol. 47, pp. 37–45, May 2023, doi: <a href="https://doi.org/10.54097/hset.v47i.8162" target="_blank" rel="noreferrer">10.54097/hset.v47i.8162</a>.</li>
+        <li>S. Agarwal, J. Goyal, S. Thapa, A. Deshpande, Aryan, and D. Kumari, “Live music popularity prediction using genre and clustering based classification system: A machine learning approach,” in <em>Proc. 2023 9th Int. Conf. Smart Computing and Communications (ICSCC)</em>, Kochi, India, Aug. 2023, pp. 67–71, doi: <a href="https://doi.org/10.1109/ICSCC59169.2023.10334940" target="_blank" rel="noreferrer">10.1109/ICSCC59169.2023.10334940</a>.</li>
+        <li>L. Vardo, J. Jerkić, and E. Žunić, “Predicting song success: Understanding track features and predicting popularity using Spotify data,” in <em>Proc. 2023 22nd Int. Symp. INFOTEH-JAHORINA (INFOTEH)</em>, East Sarajevo, Bosnia and Herzegovina, Mar. 2023, pp. 1–6, doi: <a href="https://doi.org/10.1109/INFOTEH57020.2023.10094172" target="_blank" rel="noreferrer">10.1109/INFOTEH57020.2023.10094172</a>.</li>
+        <li>F. Khan, I. Tarimer, H. S. Alwageed, B. C. Karadağ, M. Fayaz, A. B. Abdusalomov, and Y.-I. Cho, “Effect of feature selection on the accuracy of music popularity classification using machine learning algorithms,” <em>Electronics</em>, vol. 11, no. 21, art. 3518, Oct. 2022, doi: <a href="https://doi.org/10.3390/electronics11213518" target="_blank" rel="noreferrer">10.3390/electronics11213518</a>.</li>
+        <li>J. S. Gulmatico, J. A. B. Susa, M. A. F. Malbog, A. Acoba, M. D. Nipas, and J. N. Mindoro, “SpotiPred: A machine learning approach prediction of Spotify music popularity by audio features,” in <em>Proc. 2022 Second Int. Conf. Power, Control and Computing Technologies (ICPC2T)</em>, Raipur, India, Mar. 2022, pp. 1–5, doi: <a href="https://doi.org/10.1109/ICPC2T53885.2022.9776765" target="_blank" rel="noreferrer">10.1109/ICPC2T53885.2022.9776765</a>.</li>
+        <li>N. Sharma, P. Pareek, P. Pathak, and N. Sakariya, “Predicting music popularity using machine learning algorithm and music metrics available in Spotify,” <em>J. Development Economics and Management Research Studies</em>, vol. 9, no. 11, pp. 10–19, 2022, doi: <a href="https://doi.org/10.53422/jdms.2022.91102" target="_blank" rel="noreferrer">10.53422/jdms.2022.91102</a>.</li>
+        <li>Y. K. Yee and M. Raheem, “Predicting music popularity using Spotify and YouTube features,” <em>Indian J. Science and Technology</em>, vol. 15, no. 36, pp. 1786–1799, Sep. 2022, doi: <a href="https://doi.org/10.17485/IJST/v15i36.2332" target="_blank" rel="noreferrer">10.17485/IJST/v15i36.2332</a>.</li>
+        <li>J. Kim, “Music popularity prediction through data analysis of music’s characteristics,” <em>Int. J. Science, Technology and Society</em>, vol. 9, no. 5, pp. 239–244, 2021, doi: <a href="https://doi.org/10.11648/j.ijsts.20210905.16" target="_blank" rel="noreferrer">10.11648/j.ijsts.20210905.16</a>.</li>
+        <li>Y. Ge, J. Wu, and Y. Sun, “Popularity prediction of music based on factor extraction and model blending,” in <em>Proc. 2020 2nd Int. Conf. Economic Management and Model Engineering (ICEMME)</em>, Chongqing, China, Nov. 2020, pp. 1062–1065, doi: <a href="https://doi.org/10.1109/ICEMME51517.2020.00214" target="_blank" rel="noreferrer">10.1109/ICEMME51517.2020.00214</a>.</li>
+        <li>J. Lee and J.-S. Lee, “Music popularity: Metrics, characteristics, and audio-based prediction,” <em>IEEE Trans. Multimedia</em>, vol. 20, no. 11, pp. 3173–3182, Nov. 2018, doi: <a href="https://doi.org/10.1109/TMM.2018.2820903" target="_blank" rel="noreferrer">10.1109/TMM.2018.2820903</a>.</li>
+        <li>D. Herremans, D. Martens, and K. Sörensen, “Dance hit song prediction,” <em>J. New Music Research</em>, vol. 43, no. 3, pp. 291–302, 2014, doi: <a href="https://doi.org/10.1080/09298215.2014.881888" target="_blank" rel="noreferrer">10.1080/09298215.2014.881888</a>.</li>
+        <li>M. J. Salganik, P. S. Dodds, and D. J. Watts, “Experimental study of inequality and unpredictability in an artificial cultural market,” <em>Science</em>, vol. 311, no. 5762, pp. 854–856, Feb. 2006, doi: <a href="https://doi.org/10.1126/science.1121066" target="_blank" rel="noreferrer">10.1126/science.1121066</a>.</li>
+        <li>L. Breiman, “Random forests,” <em>Machine Learning</em>, vol. 45, no. 1, pp. 5–32, Oct. 2001, doi: <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noreferrer">10.1023/A:1010933404324</a>.</li>
+        <li>T. Chen and C. Guestrin, “XGBoost: A scalable tree boosting system,” in <em>Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining</em>, San Francisco, CA, USA, 2016, pp. 785–794, doi: <a href="https://doi.org/10.1145/2939672.2939785" target="_blank" rel="noreferrer">10.1145/2939672.2939785</a>.</li>
+        <li>C. Cortes and V. Vapnik, “Support-vector networks,” <em>Machine Learning</em>, vol. 20, no. 3, pp. 273–297, Sep. 1995, doi: <a href="https://doi.org/10.1007/BF00994018" target="_blank" rel="noreferrer">10.1007/BF00994018</a>.</li>
+        <li>H. Zou and T. Hastie, “Regularization and variable selection via the elastic net,” <em>J. Royal Statistical Society: Series B</em>, vol. 67, no. 2, pp. 301–320, Apr. 2005, doi: <a href="https://doi.org/10.1111/j.1467-9868.2005.00503.x" target="_blank" rel="noreferrer">10.1111/j.1467-9868.2005.00503.x</a>.</li>
+        <li>R. Tibshirani, “Regression shrinkage and selection via the lasso,” <em>J. Royal Statistical Society: Series B</em>, vol. 58, no. 1, pp. 267–288, 1996, doi: <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x" target="_blank" rel="noreferrer">10.1111/j.2517-6161.1996.tb02080.x</a>.</li>
+        <li>S. Jiang, “Predicting music popularity: A machine learning approach using Spotify data,” in <em>Proc. 1st Int. Conf. Modern Logistics and Supply Chain Management (MLSCM)</em>, Singapore, 2024, pp. 324–328, doi: <a href="https://doi.org/10.5220/0013330000004558" target="_blank" rel="noreferrer">10.5220/0013330000004558</a>.</li>
+        <li>Y. Li, “Song popularity prediction based on machine learning regressor and classifier,” in <em>Proc. 1st Int. Conf. Modern Logistics and Supply Chain Management (MLSCM)</em>, Singapore, 2024, pp. 349–353, doi: <a href="https://doi.org/10.5220/0013331000004558" target="_blank" rel="noreferrer">10.5220/0013331000004558</a>.</li>
+        <li>A. E. Hoerl and R. W. Kennard, “Ridge regression: Biased estimation for nonorthogonal problems,” <em>Technometrics</em>, vol. 12, no. 1, pp. 55–67, Feb. 1970, doi: <a href="https://doi.org/10.1080/00401706.1970.10488634" target="_blank" rel="noreferrer">10.1080/00401706.1970.10488634</a>.</li>
+      </ol>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-10.html">← Previous</a>
+      <a href="assignment-12.html">Next assignment →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>

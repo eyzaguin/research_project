@@ -1,0 +1,25 @@
+{
+  "task": "Top 50 Spotify track popularity regression",
+  "source": "top50.csv",
+  "source_rows": 50,
+  "training_rows": 40,
+  "test_rows": 10,
+  "split": "GroupShuffleSplit by track_id, 80 percent training / 20 percent test, random_state=42",
+  "results": [
+    {"model": "Decision Tree", "category": "model", "mae": 2.7278, "rmse": 3.2039, "r2": 0.2852, "training_time": 0.0151},
+    {"model": "Extra Trees", "category": "model", "mae": 2.7286, "rmse": 3.3198, "r2": 0.2325, "training_time": 0.1319},
+    {"model": "Ridge Regression", "category": "model", "mae": 2.9109, "rmse": 3.3232, "r2": 0.2309, "training_time": 0.0141},
+    {"model": "Random Forest (Single Run)", "category": "model", "mae": 2.9322, "rmse": 3.3327, "r2": 0.2265, "training_time": 0.0656},
+    {"model": "Random Forest", "category": "model", "mae": 2.9322, "rmse": 3.3327, "r2": 0.2265, "training_time": 0.1758},
+    {"model": "Gradient Boosting", "category": "model", "mae": 2.8746, "rmse": 3.3790, "r2": 0.2049, "training_time": 0.0915},
+    {"model": "K-Neighbors Regressor", "category": "model", "mae": 2.8600, "rmse": 3.5994, "r2": 0.0978, "training_time": 0.0111},
+    {"model": "Support Vector Regressor", "category": "model", "mae": 2.6042, "rmse": 3.6142, "r2": 0.0904, "training_time": 0.0109},
+    {"model": "Training Mean Baseline", "category": "baseline", "mae": 3.1700, "rmse": 3.8080, "r2": -0.0098, "training_time": 0.0},
+    {"model": "XGBoost", "category": "model", "mae": 3.0277, "rmse": 3.9101, "r2": -0.0647, "training_time": 0.0742},
+    {"model": "Elastic Net", "category": "model", "mae": 3.5312, "rmse": 3.9768, "r2": -0.1013, "training_time": 0.0115},
+    {"model": "Genre Mean Baseline", "category": "baseline", "mae": 4.1714, "rmse": 4.5177, "r2": -0.4213, "training_time": 0.0},
+    {"model": "Lasso Regression", "category": "model", "mae": 4.0614, "rmse": 4.8811, "r2": -0.6591, "training_time": 0.0116},
+    {"model": "Linear Regression", "category": "model", "mae": 4.2097, "rmse": 5.0228, "r2": -0.7568, "training_time": 0.0145},
+    {"model": "Polynomial Regression", "category": "model", "mae": 5.9095, "rmse": 7.2364, "r2": -2.6466, "training_time": 0.0122}
+  ]
+}

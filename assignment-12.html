@@ -1,1 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 12 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A12</span><span>12-assignment project guide</span></div><h1>Research paper</h1><p class="assignment-summary">Present the finished work with confidence.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Make the complete project legible.</h2></div><div class="assignment-copy"><p>Bring the research question, evidence, analysis, visualizations, ethics, and conclusions into one final paper. This is the finished data visualization project: research, made visible.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-11.html">← Previous</a><a href="index.html#project">Back to project →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Final research paper, results, dataset, conclusion, and course project hub for Nicole Eyzaguirre.">
+  <title>Assignment 12 | Final Research Project</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A12</span><span>Final project</span></div>
+      <h1>Complete <em>research project</em></h1>
+      <p class="assignment-summary">A compiled project hub containing the research paper, Kaggle dataset, experimental work, conclusion, references, source code, and 12 assignment deliverables.</p>
+    </section>
+
+    <section class="final-project-grid" aria-label="Final project resources">
+      <a href="assignment-11.html"><span>01</span><strong>Read the research paper</strong><small>Accessible IEEE conclusion and 25-reference bibliography</small></a>
+      <a href="Assignment_07_Spotify_Machine_Learning (1).ipynb" download><span>02</span><strong>Download Assignment 7 notebook</strong><small>Python source and recorded experimental output</small></a>
+      <a href="assignment-10-results.json" download><span>03</span><strong>Download model results</strong><small>Verified MAE, RMSE, R², and training time</small></a>
+      <a href="assignment-03-data/spotify-tracks-prepared.csv" download><span>04</span><strong>Download prepared dataset</strong><small>113,550 prepared track–genre records</small></a>
+    </section>
+
+    <section class="paper-hub" aria-labelledby="paper-title">
+      <p class="eyebrow">Research paper · accessible format</p>
+      <h2 id="paper-title">Spotify popularity and musical characteristics</h2>
+
+      <article>
+        <h3>Abstract</h3>
+        <p>This project investigates whether Spotify audio features and genre labels are associated with numerical song popularity. Using a prepared Kaggle dataset of 113,550 track–genre records for exploratory analysis and an attached 50-track notebook for model testing, the study compares descriptive patterns and machine-learning regressors using a grouped holdout split. The full-dataset analysis finds strong genre-level differences but weak pooled linear relationships among individual audio features. The classroom 50-track notebook identifies Decision Tree as the lowest-RMSE tested model, while the small 10-track test set limits generalization. The project presents associations rather than causal claims and documents practical, data, and model limitations.</p>
+      </article>
+
+      <article>
+        <h3>Introduction and Research Objective</h3>
+        <p>The central question asks what musical characteristics are associated with higher Spotify popularity. Popularity is influenced by audio properties, genre context, marketing, artist recognition, playlist placement, release timing, and cultural exposure [1]–[5]. This study separates descriptive evidence from causal interpretation and evaluates whether multiple machine-learning approaches improve over simple baselines.</p>
+      </article>
+
+      <article>
+        <h3>Dataset and Method</h3>
+        <p>The primary Kaggle source contains approximately 114,000 Spotify tracks across 114 genres. Assignment 03 prepared 113,550 usable track–genre records and 22 fields. Assignments 05–08 examined distributions, correlations, genre differences, and interactive relationships. The proposed residual model was designed to combine genre means with nonlinear residual correction.</p>
+        <p>The attached Assignment 7 notebook provides a separate 50-row experiment. It maps source fields, creates track IDs, uses an 80/20 grouped split, and evaluates 12 machine-learning approaches plus a repeated Random Forest entry and two baselines. There are 40 training records and 10 test records, with no overlap of track IDs.</p>
+      </article>
+
+      <article>
+        <h3>Results</h3>
+        <p>For the 50-track experiment, Decision Tree achieved MAE 2.7278, RMSE 3.2039, and R² 0.2852. Extra Trees produced RMSE 3.3198 and R² 0.2325, while Ridge Regression produced RMSE 3.3232 and R² 0.2309. Support Vector Regression had the lowest MAE at 2.6042, but RMSE 3.6142 and R² 0.0904. Polynomial Regression was the weakest model at RMSE 7.2364 and R² −2.6466.</p>
+        <p>Five visualization types support the comparison: a ranked bar graph, RMSE-versus-R² scatter plot, metric rank heatmap, training-time line plot, and model-level RMSE box plot. Complete interpretations are available in <a href="assignment-10.html">Assignment 10</a>.</p>
+      </article>
+
+      <article>
+        <h3>Discussion</h3>
+        <p>The evidence supports Decision Tree as the best method in the attached small-sample notebook under RMSE and R², but the difference from Extra Trees and Ridge is small. Ridge provides a simpler, fast alternative, while Decision Tree offers interpretability and a low training time. The 10-record test set is too small to establish generalization or statistical significance.</p>
+        <p>For the larger Kaggle sample, genre averages and nonlinear relationships are more meaningful than single-feature linear correlations. This supports combining structured context with flexible model evaluation, while recognizing that Spotify popularity is a complex social and commercial outcome rather than a direct product of audio characteristics.</p>
+      </article>
+
+      <article>
+        <h3>Conclusion</h3>
+        <p>The project met its objectives by completing the dataset investigation, cleaning, SQL, EDA, static and interactive visualizations, model comparison, result interpretation, and reference verification. The strongest experimental result in the 50-track notebook was Decision Tree, but the small holdout set prevents broad claims. The project demonstrates a complete, reproducible process from research question to evidence and communication.</p>
+        <p>Future work should add repeated cross-validation, a larger external test set, hyperparameter tuning, confidence intervals, and artist, release-date, playlist, and streaming-context features. It should also test genre-specific error, outlier sensitivity, and uncertainty calibration before deployment.</p>
+      </article>
+
+      <div class="paper-actions">
+        <a href="assignment-11.html" class="text-link"><span>Full conclusion and 25 references</span><span aria-hidden="true">↗</span></a>
+        <a href="assignment-11.html#references-title" class="text-link"><span>Jump to references</span><span aria-hidden="true">↓</span></a>
+        <button type="button" class="text-link print-paper" onclick="window.print()"><span>Print or save as PDF</span><span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="dataset-final" aria-labelledby="dataset-final-title">
+      <div>
+        <p class="eyebrow">Dataset resource</p>
+        <h2 id="dataset-final-title">Primary Kaggle <em>data source</em></h2>
+      </div>
+      <div>
+        <p>The primary source is the <a class="inline-link" href="https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features" target="_blank" rel="noreferrer">Spotify Tracks Dataset | Audio Features</a>. It provides approximately 114,000 tracks, 114 genres, popularity, danceability, energy, tempo, duration, valence, loudness, acousticness, speechiness, instrumentalness, and explicit status.</p>
+        <p>The dataset supports the research objective because it directly links measurable track attributes and genre with a numerical popularity target. It was used for preparation, missing-value and duplicate checks, SQL summaries, exploratory distributions, correlation and genre plots, model development, and experimental comparison.</p>
+        <p>Limitations include equalized genre sampling, missing commercial and social context, repeated track–genre observations, and a popularity scale that may not represent long-term listening behavior.</p>
+        <a class="text-link" href="https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features" target="_blank" rel="noreferrer"><span>Open Kaggle dataset</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="course-conclusion" aria-labelledby="course-conclusion-title">
+      <p class="eyebrow">Course reflection</p>
+      <h2 id="course-conclusion-title">What I learned</h2>
+      <div class="discussion-grid">
+        <article>
+          <h3>Research process</h3>
+          <p>The course showed how a clear question, documented cleaning, and reproducible evidence are more important than producing a chart alone. Each assignment clarified the next stage of the project.</p>
+        </article>
+        <article>
+          <h3>Visualization</h3>
+          <p>Matching chart type to the question improved interpretation. Accurate scales, captions, labels, legends, and accessible summaries made the analysis easier to evaluate.</p>
+        </article>
+        <article>
+          <h3>Modeling</h3>
+          <p>Comparing several models on the same test procedure revealed that the lowest error on one metric can differ from the best result on another. Small datasets require especially cautious conclusions.</p>
+        </article>
+        <article>
+          <h3>Future improvements</h3>
+          <p>The project could add cross-validation, uncertainty intervals, external datasets, artist and marketing context, automated model tuning, and a deployable prediction interface.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-11.html">← Previous</a>
+      <a href="index.html#top">Back to home →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>
