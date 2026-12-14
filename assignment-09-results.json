@@ -1,0 +1,143 @@
+{
+  "task": "Spotify popularity regression",
+  "source": "C:\\Users\\nicol\\OneDrive\\Documents\\Research Website\\assignment-03-data\\spotify-tracks-prepared.csv",
+  "source_rows": 113550,
+  "usable_rows": 113550,
+  "training_rows": 90973,
+  "test_rows": 22577,
+  "features": [
+    "danceability",
+    "energy",
+    "tempo",
+    "duration_min",
+    "valence",
+    "acousticness",
+    "loudness",
+    "speechiness",
+    "instrumentalness",
+    "liveness",
+    "explicit",
+    "track_genre"
+  ],
+  "numeric_features": [
+    "danceability",
+    "energy",
+    "tempo",
+    "duration_min",
+    "valence",
+    "acousticness",
+    "loudness",
+    "speechiness",
+    "instrumentalness",
+    "liveness"
+  ],
+  "categorical_feature": "track_genre",
+  "split": "GroupShuffleSplit by track_id, 80 percent training / 20 percent test, random_state=42",
+  "proposed_algorithm": "Genre-Mean + Residual Decision Tree",
+  "results": [
+    {
+      "model": "Genre-Mean + Residual Decision Tree",
+      "category": "proposed",
+      "training_time": 1.7232531998306513,
+      "mae": 13.934061309484779,
+      "rmse": 19.020172439472287,
+      "r2": 0.26331948693992835
+    },
+    {
+      "model": "Ridge Regression",
+      "category": "model",
+      "training_time": 0.5471697999164462,
+      "mae": 14.017142144064303,
+      "rmse": 19.10234478288769,
+      "r2": 0.2569404146510068
+    },
+    {
+      "model": "Linear Regression",
+      "category": "model",
+      "training_time": 0.6434766999445856,
+      "mae": 14.014411251766752,
+      "rmse": 19.10235581911636,
+      "r2": 0.25693955605715735
+    },
+    {
+      "model": "Lasso Regression",
+      "category": "model",
+      "training_time": 1.2666393998079002,
+      "mae": 14.26502652416724,
+      "rmse": 19.133881270553665,
+      "r2": 0.2544849220766061
+    },
+    {
+      "model": "Genre Mean Baseline",
+      "category": "baseline",
+      "training_time": 0.0,
+      "mae": 14.061141564961625,
+      "rmse": 19.14221893467331,
+      "r2": 0.25383505825447383
+    },
+    {
+      "model": "Elastic Net",
+      "category": "model",
+      "training_time": 0.8644471000880003,
+      "mae": 15.369157964248206,
+      "rmse": 19.582323096434358,
+      "r2": 0.21913005833999633
+    },
+    {
+      "model": "XGBoost",
+      "category": "model",
+      "training_time": 2.6497356998734176,
+      "mae": 15.905640602111816,
+      "rmse": 19.66200218273776,
+      "r2": 0.21276259422302246
+    },
+    {
+      "model": "Gradient Boosting",
+      "category": "model",
+      "training_time": 47.672644500155,
+      "mae": 17.050111802057703,
+      "rmse": 20.556457003734018,
+      "r2": 0.13950805297895397
+    },
+    {
+      "model": "Random Forest",
+      "category": "model",
+      "training_time": 37.874823899939656,
+      "mae": 17.074936744765864,
+      "rmse": 20.859683402246503,
+      "r2": 0.1139347447012673
+    },
+    {
+      "model": "Extra Trees",
+      "category": "model",
+      "training_time": 15.662742999847978,
+      "mae": 17.14775574236679,
+      "rmse": 20.95152534593454,
+      "r2": 0.10611515310417374
+    },
+    {
+      "model": "Decision Tree",
+      "category": "model",
+      "training_time": 1.7996424003504217,
+      "mae": 17.416493726400198,
+      "rmse": 21.14120195437476,
+      "r2": 0.08985700321279533
+    },
+    {
+      "model": "Polynomial Regression",
+      "category": "model",
+      "training_time": 0.6300145001150668,
+      "mae": 17.761778644097582,
+      "rmse": 21.547168883196566,
+      "r2": 0.05456709581308805
+    },
+    {
+      "model": "Training Mean Baseline",
+      "category": "baseline",
+      "training_time": 0.0,
+      "mae": 18.766569772132744,
+      "rmse": 22.160268691011602,
+      "r2": -7.498078717915746e-07
+    }
+  ]
+}

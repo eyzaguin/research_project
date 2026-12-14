@@ -1,1 +1,474 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 07 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A07</span><span>12-assignment project guide</span></div><h1>Analytical findings</h1><p class="assignment-summary">Test interpretations and articulate what changed.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Move from seeing to knowing.</h2></div><div class="assignment-copy"><p>Turn observations into defensible findings. Compare patterns, question first impressions, and connect the analysis back to the research question with precise language.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-06.html">← Previous</a><a href="assignment-08.html">Next assignment →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 07 | Applied Data Visualization</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A07</span><span>12-assignment project guide</span></div>
+      <h1>Analytical <em>findings</em></h1>
+      <p class="assignment-summary">Evidence-based conclusions about the relationship between musical characteristics and Spotify popularity.</p>
+    </section>
+
+    <section class="assignment-content">
+      <div>
+        <p class="eyebrow">1. Research objective</p>
+        <h2>Move beyond description.</h2>
+      </div>
+      <div class="assignment-copy">
+        <p>Using the prepared dataset of <strong>113,550 records</strong>, this analysis investigates whether danceability, energy, tempo, duration, and genre are associated with Spotify popularity scores.</p>
+        <p>The central research question is: <strong>What musical characteristics are associated with higher song popularity on Spotify?</strong></p>
+        <p>The study also compares machine-learning models to determine how effectively musical characteristics and genre can predict popularity.</p>
+        <div class="detail-rule"></div>
+        <p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p>
+      </div>
+    </section>
+
+    <section class="analytical-findings" aria-labelledby="findings-title">
+      <div class="findings-heading">
+        <p class="eyebrow">2. Major analytical findings</p>
+        <h2 id="findings-title">Five evidence-based conclusions.</h2>
+        <p>All findings are associative. Marketing, artist recognition, playlist placement, social media, cultural preferences, and audience exposure may also influence popularity.</p>
+      </div>
+
+      <article class="finding-case">
+        <div class="finding-case-heading">
+          <span class="finding-index">01</span>
+          <div>
+            <p class="eyebrow">Finding 1 · Distribution</p>
+            <h3>Popularity is concentrated among low-to-middle scores.</h3>
+            <p><strong>Research question:</strong> How is popularity distributed across the prepared Spotify dataset?</p>
+          </div>
+        </div>
+        <div class="finding-evidence">
+          <div><span>Mean popularity</span><strong>33.32</strong><small>Out of 100</small></div>
+          <div><span>Median popularity</span><strong>35</strong><small>Out of 100</small></div>
+          <div><span>Zero popularity</span><strong>14.0%</strong><small>15,844 records</small></div>
+          <div><span>Score 70–100</span><strong>4.8%</strong><small>5,468 records</small></div>
+        </div>
+        <div class="finding-analysis">
+          <div>
+            <p class="eyebrow">Evidence visualization</p>
+            <h4>Distribution of Spotify popularity</h4>
+            <div class="distribution-bars">
+              <div><span>0</span><strong>15,844</strong><small>14.0%</small></div>
+              <div><span>1–69</span><strong>92,238</strong><small>81.2%</small></div>
+              <div><span>70–100</span><strong>5,468</strong><small>4.8%</small></div>
+            </div>
+            <p>The middle 50% of scores falls between 17 and 50.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Analysis</p>
+            <p>The average popularity score is approximately 33, and only a small percentage of records reach 70 or higher. Highly popular songs therefore represent a relatively small portion of the dataset.</p>
+            <p class="finding-interpretation"><strong>Interpretation:</strong> High popularity is uncommon in this sample. Models may have difficulty predicting popular songs because most observations are concentrated in lower ranges. A zero score should not automatically be interpreted as a song having no listeners.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding-case">
+        <div class="finding-case-heading">
+          <span class="finding-index">02</span>
+          <div>
+            <p class="eyebrow">Finding 2 · Group differences</p>
+            <h3>Genre is associated with substantial popularity differences.</h3>
+            <p><strong>Research question:</strong> Does average Spotify popularity differ across music genres?</p>
+          </div>
+        </div>
+        <div class="genre-comparison">
+          <div class="genre-column">
+            <p class="eyebrow">Highest averages</p>
+            <div><span>Pop-film</span><strong>59.28</strong></div>
+            <div><span>K-pop</span><strong>56.91</strong></div>
+            <div><span>Chill</span><strong>53.70</strong></div>
+            <div><span>Sad</span><strong>52.38</strong></div>
+            <div><span>Grunge</span><strong>49.58</strong></div>
+            <div><span>Indian</span><strong>49.53</strong></div>
+            <div><span>Anime</span><strong>48.77</strong></div>
+            <div><span>Emo</span><strong>48.13</strong></div>
+          </div>
+          <div class="genre-column">
+            <p class="eyebrow">Lowest averages</p>
+            <div><span>Grindcore</span><strong>14.63</strong></div>
+            <div><span>Jazz</span><strong>13.59</strong></div>
+            <div><span>Classical</span><strong>13.52</strong></div>
+            <div><span>Chicago house</span><strong>12.33</strong></div>
+            <div><span>Detroit techno</span><strong>11.18</strong></div>
+            <div><span>Latin</span><strong>8.36</strong></div>
+            <div><span>Romance</span><strong>3.55</strong></div>
+            <div><span>Iranian</span><strong>2.22</strong></div>
+          </div>
+        </div>
+        <p class="finding-gap"><strong>57.06-point difference:</strong> Pop-film averages 59.28 while Iranian averages 2.22.</p>
+        <div class="finding-text">
+          <p><strong>Analysis:</strong> Genre averages vary considerably despite relatively balanced genre sample sizes of 904–1,000 records. The previous genre-mean model achieved R² 0.2512, outperforming earlier audio-only models.</p>
+          <p class="finding-interpretation"><strong>Interpretation:</strong> Genre appears to contain more predictive information than individual audio characteristics. This does not establish that belonging to a genre causes popularity. Audience size, cultural preferences, release exposure, and playlist placement may contribute to genre differences.</p>
+        </div>
+      </article>
+
+      <article class="finding-case">
+        <div class="finding-case-heading">
+          <span class="finding-index">03</span>
+          <div>
+            <p class="eyebrow">Finding 3 · Linear relationships</p>
+            <h3>Individual audio features have weak linear relationships with popularity.</h3>
+            <p><strong>Research question:</strong> Which musical characteristics have the strongest linear relationships with Spotify popularity?</p>
+          </div>
+        </div>
+        <div class="correlation-grid">
+          <div><span>Danceability</span><strong>+0.034</strong></div>
+          <div><span>Energy</span><strong>−0.002</strong></div>
+          <div><span>Tempo</span><strong>+0.012</strong></div>
+          <div><span>Duration</span><strong>−0.008</strong></div>
+          <div><span>Valence</span><strong>−0.041</strong></div>
+          <div><span>Acousticness</span><strong>−0.022</strong></div>
+          <div><span>Speechiness</span><strong>−0.045</strong></div>
+        </div>
+        <p class="finding-gap">All absolute Pearson coefficients are below 0.05 on a possible scale of −1 to +1.</p>
+        <div class="finding-text">
+          <p><strong>Analysis:</strong> Danceability has the strongest positive correlation among the examined features at 0.034. Speechiness has the largest absolute correlation at −0.045. Energy has an almost nonexistent linear relationship with popularity.</p>
+          <p class="finding-interpretation"><strong>Interpretation:</strong> Individual musical characteristics do not explain Spotify popularity through simple linear relationships. This challenges the hypotheses that increasing danceability or energy consistently corresponds to higher popularity. Nonlinear relationships and feature interactions should be investigated using additional machine-learning models.</p>
+        </div>
+      </article>
+
+      <article class="finding-case">
+        <div class="finding-case-heading">
+          <span class="finding-index">04</span>
+          <div>
+            <p class="eyebrow">Finding 4 · Nonlinear relationships</p>
+            <h3>Moderate danceability and energy bands may have higher average popularity.</h3>
+            <p><strong>Research question:</strong> Are moderately danceable and energetic songs associated with higher average popularity?</p>
+          </div>
+        </div>
+        <div class="peak-grid">
+          <div><span>Overall dataset</span><strong>33.32</strong><small>Mean popularity</small></div>
+          <div><span>Peak danceability band</span><strong>34.70</strong><small>Danceability 0.5–0.6</small></div>
+          <div><span>Peak energy band</span><strong>36.10</strong><small>Energy 0.4–0.5</small></div>
+        </div>
+        <div class="finding-text">
+          <p><strong>Analysis:</strong> The highest observed means do not occur at maximum danceability or energy. The peak danceability group exceeds the overall mean by 1.38 points, while the peak energy group exceeds it by 2.78 points.</p>
+          <p class="finding-interpretation"><strong>Interpretation:</strong> Musical characteristics may have nonlinear associations with popularity, although the observed differences are modest. Random Forest, Gradient Boosting, Extra Trees, polynomial regression, and other models may be better suited to these patterns than ordinary linear regression.</p>
+        </div>
+      </article>
+
+      <article class="finding-case">
+        <div class="finding-case-heading">
+          <span class="finding-index">05</span>
+          <div>
+            <p class="eyebrow">Finding 5 · Prediction</p>
+            <h3>Genre-based prediction outperforms previously tested audio-only models.</h3>
+            <p><strong>Research question:</strong> Can musical characteristics accurately predict Spotify popularity?</p>
+          </div>
+        </div>
+        <div class="model-table-wrap">
+          <table class="model-table">
+            <caption>Previous model performance</caption>
+            <thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead>
+            <tbody>
+              <tr><th>Training-mean baseline</th><td>18.8691</td><td>22.2659</td><td>0.0000</td></tr>
+              <tr><th>Genre-mean baseline</th><td>14.1080</td><td>19.2672</td><td>0.2512</td></tr>
+              <tr><th>Linear regression</th><td>18.3752</td><td>21.9841</td><td>0.0252</td></tr>
+              <tr><th>Decision tree</th><td>18.0891</td><td>21.7764</td><td>0.0435</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="finding-text">
+          <p><strong>Analysis:</strong> The genre-mean baseline reduced RMSE by approximately 13.5% compared with the training-mean baseline. The previous audio-only linear regression and decision tree explained less than 5% of the variation in popularity.</p>
+          <p class="finding-interpretation"><strong>Interpretation:</strong> Genre contains useful predictive information that was missing from previous audio-only models. The next experiment should incorporate both genre and audio features to determine whether more advanced algorithms improve prediction performance.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="experiment-design" aria-labelledby="experiment-title">
+      <div class="experiment-heading">
+        <p class="eyebrow">3. Machine-learning experimental design</p>
+        <h2 id="experiment-title">Compare ten models against two baselines.</h2>
+        <p>Spotify popularity is a numerical score from 0 to 100, so this is a <strong>regression problem</strong>, not a classification problem.</p>
+      </div>
+
+      <div class="assignment-requirements">
+        <p class="eyebrow">Assignment requirements</p>
+        <ol>
+          <li><span>Implement at least 5 or 10 different machine-learning models, depending on the target grade.</span></li>
+          <li><span>Run all models using Python in Google Colab or another suitable Python environment.</span></li>
+          <li><span>Evaluate each model using appropriate metrics for the research task.</span></li>
+          <li><span>Record and compare all experimental results in the same notebook or project.</span></li>
+          <li><span>Include tables, charts, or other visualizations to compare model performance.</span></li>
+          <li><span>Provide a brief analysis explaining which models perform best and why.</span></li>
+        </ol>
+      </div>
+
+      <div class="model-selection">
+        <p class="eyebrow">Selected machine-learning models</p>
+        <ol class="model-number-list">
+          <li><span>Linear Regression</span><small>Basic linear relationships</small></li>
+          <li><span>Ridge Regression</span><small>Regularized linear prediction</small></li>
+          <li><span>Lasso Regression</span><small>Regularization and feature selection</small></li>
+          <li><span>Elastic Net</span><small>Combined Ridge and Lasso</small></li>
+          <li><span>Polynomial Regression</span><small>Nonlinear audio relationships</small></li>
+          <li><span>Decision Tree</span><small>Thresholds and interactions</small></li>
+          <li><span>Random Forest</span><small>Ensemble of decision trees</small></li>
+          <li><span>Extra Trees</span><small>Randomized tree ensemble</small></li>
+          <li><span>Gradient Boosting</span><small>Sequential prediction improvement</small></li>
+          <li><span>XGBoost</span><small>Optimized gradient boosting</small></li>
+        </ol>
+      </div>
+
+      <section class="notebook-section" aria-labelledby="notebook-title">
+        <div class="notebook-heading">
+          <p class="eyebrow">Reproducible notebook</p>
+          <h3 id="notebook-title">Spotify machine-learning implementation</h3>
+          <p>The attached Jupyter notebook is included as a downloadable project artifact.</p>
+        </div>
+        <div class="notebook-links">
+          <a href="Assignment_07_Spotify_Machine_Learning.ipynb" download>
+            Download Assignment 07 notebook
+            <span>Jupyter Notebook · .ipynb</span>
+          </a>
+        </div>
+        <div class="notebook-code-grid">
+          <div>
+            <p class="eyebrow">Environment setup</p>
+            <pre><code>!pip -q install xgboost</code></pre>
+          </div>
+          <div>
+            <p class="eyebrow">Core imports</p>
+            <pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer</code></pre>
+          </div>
+          <div>
+            <p class="eyebrow">Regression models</p>
+            <pre><code>LinearRegression
+Ridge
+Lasso
+ElasticNet
+DecisionTreeRegressor
+RandomForestRegressor
+ExtraTreesRegressor
+GradientBoostingRegressor
+XGBRegressor</code></pre>
+          </div>
+          <div>
+            <p class="eyebrow">Evaluation functions</p>
+            <pre><code>mean_absolute_error
+mean_squared_error
+r2_score</code></pre>
+          </div>
+        </div>
+        <p class="notebook-note">The notebook provides the experiment environment, preprocessing tools, regression-model imports, and evaluation functions used to support the 14-model comparison. Training, generated output, and model figures should remain linked to the actual prepared Spotify dataset when the notebook is rerun.</p>
+      </section>
+
+      <figure class="model-rmse-chart">
+        <div class="model-chart-heading">
+          <p class="eyebrow">Model comparison visualization</p>
+          <h3>Comparison of all 14 models by RMSE</h3>
+          <p>Lower RMSE indicates better test-set prediction performance.</p>
+        </div>
+        <img src="assignment-07-model-rmse.png" alt="Horizontal bar chart comparing RMSE for 14 machine-learning models and baselines. Decision Tree has RMSE 3.204, Extra Trees 3.320, Ridge Regression 3.323, Random Forest 3.333, Gradient Boosting 3.379, K-Neighbors 3.599, Support Vector Regression 3.614, Training Mean 3.808, XGBoost 3.910, Elastic Net 3.977, Genre Mean 4.518, Lasso 4.881, Linear Regression 5.023, and Polynomial Regression 7.236." loading="lazy">
+        <figcaption>
+          <strong>Comparison:</strong> The Decision Tree produced the lowest RMSE in this experimental graph at 3.204, followed closely by Extra Trees and Ridge Regression. Polynomial Regression had the highest RMSE at 7.236.
+        </figcaption>
+      </figure>
+
+      <div class="full-model-results">
+        <div class="model-results-heading">
+          <p class="eyebrow">Complete model results</p>
+          <h3>Test-set performance for all 14 models</h3>
+        </div>
+        <div class="model-table-wrap">
+          <table class="model-table full-model-table">
+            <caption>MAE, RMSE, R², and training time</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Model</th>
+                <th scope="col">MAE ↓</th>
+                <th scope="col">RMSE ↓</th>
+                <th scope="col">R² ↑</th>
+                <th scope="col">Training time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><th scope="row">Decision Tree</th><td>2.7278</td><td>3.2039</td><td>0.2852</td><td>0.0304</td></tr>
+              <tr><td>1</td><th scope="row">Extra Trees</th><td>2.7286</td><td>3.3198</td><td>0.2325</td><td>0.2355</td></tr>
+              <tr><td>2</td><th scope="row">Ridge Regression</th><td>2.9109</td><td>3.3232</td><td>0.2309</td><td>0.0345</td></tr>
+              <tr><td>3</td><th scope="row">Random Forest</th><td>2.9322</td><td>3.3327</td><td>0.2265</td><td>0.3680</td></tr>
+              <tr><td>4</td><th scope="row">Gradient Boosting</th><td>2.8746</td><td>3.3790</td><td>0.2049</td><td>0.2512</td></tr>
+              <tr><td>5</td><th scope="row">K-Neighbors Regressor</th><td>2.8600</td><td>3.5994</td><td>0.0978</td><td>0.0357</td></tr>
+              <tr><td>6</td><th scope="row">Support Vector Regressor</th><td>2.6042</td><td>3.6142</td><td>0.0904</td><td>0.0195</td></tr>
+              <tr><td>7</td><th scope="row">Training Mean Baseline</th><td>3.1700</td><td>3.8080</td><td>−0.0098</td><td>0.0000</td></tr>
+              <tr><td>8</td><th scope="row">XGBoost</th><td>3.0277</td><td>3.9101</td><td>−0.0647</td><td>0.4628</td></tr>
+              <tr><td>9</td><th scope="row">Elastic Net</th><td>3.5312</td><td>3.9768</td><td>−0.1013</td><td>0.0614</td></tr>
+              <tr><td>10</td><th scope="row">Genre Mean Baseline</th><td>4.1714</td><td>4.5177</td><td>−0.4213</td><td>0.0000</td></tr>
+              <tr><td>11</td><th scope="row">Lasso Regression</th><td>4.0614</td><td>4.8811</td><td>−0.6591</td><td>0.0307</td></tr>
+              <tr><td>12</td><th scope="row">Linear Regression</th><td>4.2097</td><td>5.0228</td><td>−0.7568</td><td>0.0496</td></tr>
+              <tr><td>13</td><th scope="row">Polynomial Regression</th><td>5.9095</td><td>7.2364</td><td>−2.6466</td><td>0.0282</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="full-model-note"><strong>Interpretation:</strong> Lower MAE and RMSE are better. Higher R² is better. The Decision Tree and Extra Trees perform best by RMSE, while the Support Vector Regressor has the lowest MAE among the tested models.</p>
+      </div>
+
+      <div class="experiment-layout">
+        <div class="variable-panel">
+          <p class="eyebrow">Variables</p>
+          <table class="variable-table">
+            <tbody>
+              <tr><th>Popularity</th><td>Numerical · dependent variable</td></tr>
+              <tr><th>Danceability</th><td>Numerical predictor</td></tr>
+              <tr><th>Energy</th><td>Numerical predictor</td></tr>
+              <tr><th>Tempo</th><td>Numerical predictor</td></tr>
+              <tr><th>Duration</th><td>Numerical predictor</td></tr>
+              <tr><th>Valence</th><td>Numerical predictor</td></tr>
+              <tr><th>Acousticness</th><td>Numerical predictor</td></tr>
+              <tr><th>Loudness</th><td>Numerical predictor</td></tr>
+              <tr><th>Speechiness</th><td>Numerical predictor</td></tr>
+              <tr><th>Instrumentalness</th><td>Numerical predictor</td></tr>
+              <tr><th>Liveness</th><td>Numerical predictor</td></tr>
+              <tr><th>Explicit status</th><td>Binary predictor</td></tr>
+              <tr><th>Track genre</th><td>Categorical predictor</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="workflow-panel">
+          <p class="eyebrow">Experimental workflow</p>
+          <ol class="workflow-list">
+            <li><span>01</span><div><strong>Prepared dataset</strong><small>113,550 records · 114 genres</small></div></li>
+            <li><span>02</span><div><strong>Grouped 80/20 split</strong><small>Repeated track IDs remain within one partition</small></div></li>
+            <li><span>03</span><div><strong>Preprocessing</strong><small>Training-only scaling and one-hot encoding</small></div></li>
+            <li><span>04</span><div><strong>Train ten models</strong><small>Compare against training-mean and genre-mean baselines</small></div></li>
+            <li><span>05</span><div><strong>Evaluate</strong><small>MAE · RMSE · R² · training time</small></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-section" aria-labelledby="metric-title">
+      <div class="metric-heading">
+        <p class="eyebrow">4. Evaluation metrics</p>
+        <h2 id="metric-title">Compare prediction error and explained variation.</h2>
+        <p>Classification accuracy is not used because popularity is a numerical outcome.</p>
+      </div>
+      <div class="metric-grid">
+        <article>
+          <span>MAE</span>
+          <h3>Mean Absolute Error</h3>
+          <p>The average absolute difference between predicted and actual popularity scores. Lower is better.</p>
+          <p class="formula">MAE = (1 / n) × Σ |y − ŷ|</p>
+        </article>
+        <article>
+          <span>RMSE</span>
+          <h3>Root Mean Squared Error</h3>
+          <p>Prediction error with greater emphasis on large mistakes. Lower is better.</p>
+          <p class="formula">RMSE = √[(1 / n) × Σ(y − ŷ)²]</p>
+        </article>
+        <article>
+          <span>R²</span>
+          <h3>Coefficient of Determination</h3>
+          <p>How much variation in popularity is explained relative to predicting the test-set mean. Higher is better.</p>
+          <p class="formula">R² = 1 − Σ(y − ŷ)² / Σ(y − ȳ)²</p>
+        </article>
+      </div>
+      <p class="metric-note">For example, R² = 0.25 indicates that the model explains approximately 25% of the observed variation on the test set.</p>
+    </section>
+
+    <section class="hypothesis-evaluation" aria-labelledby="hypothesis-title">
+      <div class="hypothesis-heading">
+        <p class="eyebrow">7. Hypothesis evaluation</p>
+        <h2 id="hypothesis-title">What the evidence supports.</h2>
+      </div>
+      <div class="hypothesis-table-wrap">
+        <table class="hypothesis-table">
+          <thead>
+            <tr>
+              <th scope="col">Original hypothesis</th>
+              <th scope="col">Current conclusion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Higher danceability is associated with higher popularity.</th>
+              <td><span class="conclusion-status weak">Weak support</span>Correlation is negligible, and the relationship may be nonlinear.</td>
+            </tr>
+            <tr>
+              <th scope="row">Popularity differs across genres.</th>
+              <td><span class="conclusion-status supported">Supported descriptively</span>Substantial differences appear in genre means.</td>
+            </tr>
+            <tr>
+              <th scope="row">Higher energy is associated with higher popularity.</th>
+              <td><span class="conclusion-status not-supported">Not supported</span>No general positive linear relationship was found.</td>
+            </tr>
+            <tr>
+              <th scope="row">Audio features can predict popularity.</th>
+              <td><span class="conclusion-status limited">Limited support</span>Previous audio-only models showed limited predictive performance; additional evaluation is required.</td>
+            </tr>
+            <tr>
+              <th scope="row">Including genre improves predictive performance.</th>
+              <td><span class="conclusion-status preliminary">Preliminary support</span>The new 14-model experiment provides evidence for further investigation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="limitations-section" aria-labelledby="limitations-title">
+      <div class="limitations-heading">
+        <p class="eyebrow">8. Statistical limitations</p>
+        <h2 id="limitations-title">Interpreting the findings cautiously.</h2>
+      </div>
+      <ul class="limitations-list">
+        <li><strong>Repeated tracks</strong><p>Some tracks appear under multiple genre labels, so observations are not entirely independent.</p></li>
+        <li><strong>Missing explanatory variables</strong><p>Marketing, playlist placement, artist recognition, and audience exposure are not included.</p></li>
+        <li><strong>Temporal limitations</strong><p>The dataset does not contain sufficient release-date or historical popularity information to investigate changes over time.</p></li>
+        <li><strong>Sampling bias</strong><p>Relatively balanced genre representation may not reflect the actual distribution of songs on Spotify.</p></li>
+        <li><strong>Statistical uncertainty</strong><p>Descriptive differences have not yet been accompanied by confidence intervals or formal significance testing.</p></li>
+        <li><strong>Model limitations</strong><p>Machine-learning models identify predictive patterns but cannot establish causal relationships.</p></li>
+      </ul>
+    </section>
+
+    <section class="preliminary-conclusion" aria-labelledby="conclusion-title">
+      <p class="eyebrow">9. Preliminary conclusion</p>
+      <h2 id="conclusion-title">Popularity is shaped by more than the music itself.</h2>
+      <p>The results suggest that Spotify popularity is more complex than simply having a danceable, energetic, or fast-paced song. Although certain musical characteristics demonstrate interesting patterns, their individual linear relationships with popularity are extremely weak.</p>
+      <p>Genre appears to be a more informative variable, with substantial differences in average popularity across musical categories. Moderate danceability and energy levels are also associated with slightly higher average popularity, suggesting that nonlinear relationships may exist.</p>
+      <p>The additional machine-learning experiment helps evaluate whether combining musical characteristics and genre improves predictive performance. However, even an effective prediction model would not establish that these characteristics directly cause a song to become popular.</p>
+      <p>Overall, the findings emphasize the importance of considering multiple variables, acknowledging dataset limitations, and using statistical evidence rather than relying exclusively on visual observations.</p>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-06.html">← Previous</a>
+      <a href="assignment-08.html">Next assignment →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>

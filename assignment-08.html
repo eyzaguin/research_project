@@ -1,1 +1,250 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 08 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A08</span><span>12-assignment project guide</span></div><h1>Interactive visualization</h1><p class="assignment-summary">Give the audience room to investigate.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Make exploration part of the story.</h2></div><div class="assignment-copy"><p>Extend the analysis into an interactive experience. Use filters, hover states, and thoughtful interaction to let an audience examine the evidence from more than one angle.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-07.html">← Previous</a><a href="assignment-09.html">Next assignment →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 08 | Applied Data Visualization</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="assignment-08.js"></script>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A08</span><span>12-assignment project guide</span></div>
+      <h1>Interactive <em>visualization</em></h1>
+      <p class="assignment-summary">Four linked views for examining the relationship between Spotify audio features and popularity.</p>
+    </section>
+
+    <section class="assignment-content">
+      <div>
+        <p class="eyebrow">Research question</p>
+        <h2>What makes a song popular?</h2>
+      </div>
+      <div class="assignment-copy">
+        <p>What musical characteristics are associated with higher song popularity on Spotify?</p>
+        <p>These interactive views use the prepared CSV from Assignment 03 and describe associations rather than causal effects.</p>
+        <div class="detail-rule"></div>
+        <p class="detail-label">Prepared dataset · 113,550 records<br>114 genre labels</p>
+      </div>
+    </section>
+
+    <div id="data-status" class="interactive-status" role="status" aria-live="polite">
+      Loading prepared Spotify data…
+    </div>
+    <button id="reset-filters" class="reset-filters" type="button">Reset all filters</button>
+
+    <section class="interactive-section" aria-labelledby="scatter-title">
+      <div class="interactive-heading">
+        <p class="eyebrow">1. Audio feature relationship</p>
+        <h2 id="scatter-title">Popularity by audio feature</h2>
+        <p>Filter records, change the selected feature, and zoom or box-select observations.</p>
+      </div>
+      <div class="chart-controls" role="group" aria-label="Scatterplot controls">
+        <label for="scatter-feature">Audio feature
+          <select id="scatter-feature">
+            <option value="danceability">Danceability</option>
+            <option value="energy">Energy</option>
+            <option value="tempo">Tempo</option>
+            <option value="duration_min">Duration (minutes)</option>
+            <option value="valence">Valence</option>
+            <option value="acousticness">Acousticness</option>
+            <option value="loudness">Loudness</option>
+            <option value="speechiness">Speechiness</option>
+            <option value="instrumentalness">Instrumentalness</option>
+          </select>
+        </label>
+        <label for="scatter-genre">Genre
+          <select id="scatter-genre"><option value="__all">All genres</option></select>
+        </label>
+      </div>
+      <div class="chart-frame">
+        <div id="scatter-chart" class="plotly-chart" role="img" aria-label="Interactive scatter plot of popularity by selected audio feature"></div>
+      </div>
+      <div class="chart-summary" aria-live="polite">
+        <p id="scatter-summary">Waiting for prepared data.</p>
+      </div>
+      <details class="chart-accessible">
+        <summary>Accessible scatterplot summary</summary>
+        <p id="scatter-accessible">The sampled observations will be summarized here after the dataset loads.</p>
+      </details>
+      <div class="chart-interpretation">
+        <p><strong>Interaction:</strong> Use the feature and genre menus, then zoom, pan, or drag a box around an area.</p>
+        <p><strong>Interpretation:</strong> Pooled correlations in this dataset are very weak. Danceability is 0.034, energy is −0.002, tempo is 0.012, and duration is −0.008. The plot supports association, not causation.</p>
+      </div>
+    </section>
+
+    <section class="interactive-section" aria-labelledby="genre-title">
+      <div class="interactive-heading">
+        <p class="eyebrow">2. Genre comparison</p>
+        <h2 id="genre-title">Mean popularity by genre</h2>
+        <p>Switch between the highest and lowest genre averages and adjust the number displayed.</p>
+      </div>
+      <div class="chart-controls" role="group" aria-label="Genre chart controls">
+        <label for="genre-mode">Genre range
+          <select id="genre-mode">
+            <option value="highest">Highest mean popularity</option>
+            <option value="lowest">Lowest mean popularity</option>
+          </select>
+        </label>
+        <label for="genre-count">Genres displayed
+          <select id="genre-count">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="114">All 114</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-frame">
+        <div id="genre-chart" class="plotly-chart" role="img" aria-label="Horizontal bar chart of mean popularity by genre"></div>
+      </div>
+      <div class="chart-summary" aria-live="polite">
+        <p id="genre-summary">Waiting for prepared data.</p>
+      </div>
+      <details class="chart-accessible">
+        <summary>Accessible genre table</summary>
+        <div id="genre-table" class="accessible-table-wrap"></div>
+      </details>
+      <div class="chart-interpretation">
+        <p><strong>Visualization:</strong> A horizontal zero-based bar chart makes genre averages directly comparable.</p>
+        <p><strong>Interpretation:</strong> Genre is associated with substantial differences: pop-film averages 59.28 and Iranian averages 2.22. These are descriptive differences, not genre effects.</p>
+      </div>
+    </section>
+
+    <section class="interactive-section" aria-labelledby="histogram-title">
+      <div class="interactive-heading">
+        <p class="eyebrow">3. Popularity distribution</p>
+        <h2 id="histogram-title">How popularity is distributed</h2>
+        <p>Filter by genre and restrict the popularity score range.</p>
+      </div>
+      <div class="chart-controls range-controls" role="group" aria-label="Histogram controls">
+        <label for="histogram-genre">Genre
+          <select id="histogram-genre"><option value="__all">All genres</option></select>
+        </label>
+        <label for="popularity-min">Minimum popularity
+          <input id="popularity-min" type="range" min="0" max="100" value="0">
+          <output id="popularity-min-output" for="popularity-min">0</output>
+        </label>
+        <label for="popularity-max">Maximum popularity
+          <input id="popularity-max" type="range" min="0" max="100" value="100">
+          <output id="popularity-max-output" for="popularity-max">100</output>
+        </label>
+      </div>
+      <div class="chart-frame">
+        <div id="histogram-chart" class="plotly-chart" role="img" aria-label="Interactive histogram of Spotify popularity scores"></div>
+      </div>
+      <div class="chart-summary" aria-live="polite">
+        <p id="histogram-summary">Waiting for prepared data.</p>
+      </div>
+      <details class="chart-accessible">
+        <summary>Accessible histogram summary</summary>
+        <p id="histogram-accessible">The selected score distribution will be summarized here.</p>
+      </details>
+      <div class="chart-interpretation">
+        <p><strong>Interpretation:</strong> The prepared dataset has a median popularity of 35 and mean of 33.32. Zero-valued records are separated from nonzero bins, and 15,844 records have a score of zero.</p>
+      </div>
+    </section>
+
+    <section class="interactive-section" aria-labelledby="heatmap-title">
+      <div class="interactive-heading">
+        <p class="eyebrow">4. Correlation structure</p>
+        <h2 id="heatmap-title">Pearson correlations</h2>
+        <p>Choose the full dataset or one genre to recalculate coefficients.</p>
+      </div>
+      <div class="chart-controls" role="group" aria-label="Heatmap controls">
+        <label for="heatmap-genre">Genre
+          <select id="heatmap-genre"><option value="__all">All genres</option></select>
+        </label>
+      </div>
+      <div class="chart-frame">
+        <div id="heatmap-chart" class="plotly-chart heatmap-chart" role="img" aria-label="Interactive Pearson correlation heatmap"></div>
+      </div>
+      <div class="chart-summary" aria-live="polite">
+        <p id="heatmap-summary">Waiting for prepared data.</p>
+      </div>
+      <details class="chart-accessible">
+        <summary>Accessible correlation list</summary>
+        <div id="heatmap-table" class="accessible-table-wrap"></div>
+      </details>
+      <div class="chart-interpretation">
+        <p><strong>Interpretation:</strong> Pooled popularity correlations are all close to zero: danceability 0.034, valence −0.041, speechiness −0.045, acousticness −0.022, and the remaining examined features also remain small.</p>
+      </div>
+    </section>
+
+    <section class="methodology-section" aria-labelledby="methodology-title">
+      <p class="eyebrow">Methodology</p>
+      <h2 id="methodology-title">How the interactions use the data.</h2>
+      <div class="methodology-grid">
+        <article>
+          <span>01</span><h3>Prepared CSV</h3>
+          <p>Papa Parse loads the actual Assignment 03 CSV in the browser. Text and numeric fields are validated before charting; no values are fabricated.</p>
+        </article>
+        <article>
+          <span>02</span><h3>Scatter sampling</h3>
+          <p>The scatterplot uses WebGL and a reproducible FNV-style hash sample of up to 12,000 track–genre rows. Genre filtering occurs before sampling.</p>
+        </article>
+        <article>
+          <span>03</span><h3>Pearson correlation</h3>
+          <p>Pairwise Pearson coefficients are computed from complete numeric pairs. The heatmap is limited to a fixed feature set and displayed on a −1 to +1 scale.</p>
+        </article>
+        <article>
+          <span>04</span><h3>Filtering</h3>
+          <p>Genre and range controls recalculate chart summaries. Reset restores all data, default feature choices, and the full popularity range.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-paper" aria-labelledby="paper-title">
+      <p class="eyebrow">Research paper section</p>
+      <h2 id="paper-title">Spotify popularity and musical characteristics</h2>
+      <article>
+        <h3>Abstract</h3>
+        <p>This study examines whether danceability, energy, tempo, duration, valence, acousticness, loudness, speechiness, instrumentalness, explicit status, and genre are associated with Spotify popularity. The analysis uses the 113,550-row prepared Kaggle dataset and combines descriptive distributions, genre comparisons, Pearson correlations, interactive visualizations, and machine-learning model summaries. Popularity is concentrated at low-to-middle scores, and no single examined audio feature has a meaningful pooled linear relationship with popularity. Genre means differ substantially and provide more descriptive predictive information than the earlier pooled audio-only results. These findings describe relationships within this dataset and do not establish causality or reflect Spotify-wide listening behavior.</p>
+      </article>
+      <article>
+        <h3>Introduction</h3>
+        <p>Digital music platforms provide rich audio and catalog metadata, encouraging researchers to ask whether measurable musical characteristics predict audience attention [1]–[4]. Popularity is a complex outcome that may reflect playlist exposure, marketing, artist recognition, release timing, social media, cultural context, and audience preferences. This project therefore investigates associations rather than claims of direct influence.</p>
+        <p>The central research question is: <strong>What musical characteristics are associated with higher song popularity on Spotify?</strong> Assignment 03 prepared 113,550 track–genre records from 114 genres. Assignment 05 found that the mean popularity score was 33.32, the median was 35, and 15,844 records scored zero. Assignment 06 and the interactive views make these distributional and subgroup patterns easier to examine.</p>
+      </article>
+      <article>
+        <h3>Related Work</h3>
+        <p>Research on music popularity and cultural markets suggests that success is influenced by social dynamics and uncertainty [1]. Machine-readable audio features and explicit content are useful predictors, but their effects can depend on context and genre [2]–[4]. Previous work has applied statistical and machine-learning methods to estimate or interpret musical outcomes. This study does not treat those methods as proof of causal mechanisms.</p>
+        <p>In this dataset, genre averages are highly differentiated: pop-film averages 59.28 and Iranian averages 2.22. The previously reported pooled correlations are also small, including danceability 0.034, energy −0.002, tempo 0.012, duration −0.008, valence −0.041, acousticness −0.022, and speechiness −0.045. Assignment 07 further recorded model-level results; the strongest RMSE result in the 14-model comparison was the Decision Tree at 3.2039, while the Polynomial Regression result was substantially weaker. These model values describe test-set performance and do not establish causal influence.</p>
+      </article>
+      <article>
+        <h3>References</h3>
+        <ol class="paper-references">
+          <li>Salganik, M. J., Dodds, P. S., and Watts, D. J., “Experimental study of inequality and unpredictability in an artificial cultural market,” <em>Science</em>, vol. 311, no. 5762, pp. 854–856, 2006. <a href="https://doi.org/10.1126/science.1121066" target="_blank" rel="noreferrer">doi:10.1126/science.1121066</a>.</li>
+          <li>Saragih, 2023. <a href="https://doi.org/10.1080/23270012.2023.2239824" target="_blank" rel="noreferrer">doi:10.1080/23270012.2023.2239824</a>.</li>
+          <li>Herremans, Martens, and Sörensen, 2014. <a href="https://doi.org/10.1080/09298215.2014.881888" target="_blank" rel="noreferrer">doi:10.1080/09298215.2014.881888</a>.</li>
+          <li>Yee and Raheem, 2022. <a href="https://doi.org/10.17485/IJST/v15i36.2332" target="_blank" rel="noreferrer">doi:10.17485/IJST/v15i36.2332</a>.</li>
+        </ol>
+      </article>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-07.html">← Previous</a>
+      <a href="assignment-09.html">Next assignment →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>

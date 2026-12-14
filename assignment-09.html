@@ -1,1 +1,257 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Assignment 09 | Applied Data Visualization</title><link rel="stylesheet" href="styles.css"></head><body><div class="topline"></div><header class="site-header"><a class="brand" href="index.html#top"><span class="brand-mark">NE</span><span class="brand-name">Nicole<br>Eyzaguirre</span></a><a class="back-link" href="index.html#project">Back to project architecture</a></header><main class="assignment-detail section-shell"><a class="back-link" href="index.html#project">← All assignments</a><section class="assignment-hero reveal visible"><div class="assignment-kicker"><span>A09</span><span>12-assignment project guide</span></div><h1>Dashboard &amp; story</h1><p class="assignment-summary">Bring the evidence together in one view.</p></section><section class="assignment-content"><div><p class="eyebrow">Assignment brief</p><h2>Design the audience’s way in.</h2></div><div class="assignment-copy"><p>Compose the key findings, controls, and visual hierarchy into an analytical dashboard. Build a story that guides attention without taking away the audience’s agency.</p><div class="detail-rule"></div><p class="detail-label">Course · TECH*3745*01<br>Professor · Xiwang Guo</p></div></section><nav class="assignment-pager"><a href="assignment-08.html">← Previous</a><a href="assignment-10.html">Next assignment →</a></nav></main><footer class="site-footer section-shell"><span>TECH*3745*01</span><span>Applied Data Visualization</span><a href="index.html#top">Back to home ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 09 | Proposed Algorithm</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assignment-09.js"></script>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark">NE</span>
+      <span class="brand-name">Nicole<br>Eyzaguirre</span>
+    </a>
+    <a class="back-link" href="index.html#project">Back to project architecture</a>
+  </header>
+
+  <main class="assignment-detail section-shell">
+    <a class="back-link" href="index.html#project">← All assignments</a>
+
+    <section class="assignment-hero reveal visible">
+      <div class="assignment-kicker"><span>A09</span><span>Proposed algorithm</span></div>
+      <h1>Genre-aware <em>residual learning</em></h1>
+      <p class="assignment-summary">A reproducible hybrid regression algorithm for predicting Spotify popularity using genre anchors and audio-feature residual correction.</p>
+    </section>
+
+    <section class="assignment-content">
+      <div>
+        <p class="eyebrow">Problem definition</p>
+        <h2>Combine genre context with audio characteristics.</h2>
+      </div>
+      <div class="assignment-copy">
+        <p>The regression task is to predict the numerical Spotify popularity score from audio features and categorical genre labels. A model that ignores genre may miss strong between-genre differences, while a genre-only model cannot use within-genre audio variation.</p>
+        <p>The proposed method combines a genre-training mean with a decision-tree model trained to predict the remaining popularity residual.</p>
+        <div class="detail-rule"></div>
+        <p class="detail-label">A-level target · 10 machine-learning models + baselines<br>113,550 prepared track–genre records</p>
+      </div>
+    </section>
+
+    <section class="algorithm-paper" aria-labelledby="algorithm-title">
+      <div class="algorithm-heading">
+        <p class="eyebrow">Proposed algorithm</p>
+        <h2 id="algorithm-title">Genre-Mean + Residual Decision Tree</h2>
+      </div>
+
+      <article class="algorithm-block">
+        <p class="eyebrow">1. Design motivation</p>
+        <h3>Why a hybrid approach?</h3>
+        <p>Assignment 03–08 established that genre averages contain substantial predictive information and that pooled linear relationships among individual audio features are weak. The proposed hybrid is therefore an improvement of a genre-mean baseline: the genre mean supplies a stable anchor, while the residual tree learns nonlinear deviations associated with numerical audio features.</p>
+        <p>This is a hybrid method rather than a wholly new statistical model. It uses a genre baseline and a residual decision-tree learner with one shared prediction objective.</p>
+      </article>
+
+      <article class="algorithm-block">
+        <p class="eyebrow">2. Mathematical formulation</p>
+        <h3>Residual correction</h3>
+        <p>For training record <em>i</em>, let <em>x<sub>i</sub></em> contain the numeric audio features and explicit status, let <em>g<sub>i</sub></em> be track genre, and let <em>y<sub>i</sub></em> be popularity.</p>
+        <div class="equation" aria-label="Genre mean equation">
+          μ<sub>g</sub> = Σ y<sub>i</sub> / n<sub>g</sub>, &nbsp; i: genre = g
+        </div>
+        <div class="equation" aria-label="Residual equation">
+          r<sub>i</sub> = y<sub>i</sub> − μ<sub>g<sub>i</sub></sub>
+        </div>
+        <div class="equation" aria-label="Prediction equation">
+          ŷ<sub>i</sub> = clip(μ<sub>g<sub>i</sub></sub> + f(x<sub>i</sub>), 0, 100)
+        </div>
+        <p>Here, <em>f</em> is a decision tree fitted to residuals. The final prediction is clipped to the documented Spotify popularity range of 0–100.</p>
+      </article>
+
+      <article class="algorithm-block">
+        <p class="eyebrow">3. Algorithm workflow</p>
+        <h3>Pseudocode</h3>
+        <pre class="pseudocode"><code>INPUT: prepared track records D, target y, genre g, audio features X
+
+1. Split D into training and test sets grouped by track_id.
+2. For each genre g in the training set:
+      calculate mean popularity μ_g.
+3. For each training record i:
+      r_i = y_i − μ_(g_i)
+4. Fit decision tree f on (X_i, r_i).
+5. For each test record j:
+      base_j = μ_(g_j), using training mean if genre is unseen
+      correction_j = f(X_j)
+      prediction_j = clip(base_j + correction_j, 0, 100)
+6. Calculate test MAE, RMSE, R², and training time.
+7. Compare the hybrid against baselines and ten regression models.</code></pre>
+      </article>
+
+      <article class="algorithm-block">
+        <p class="eyebrow">4. Implementation</p>
+        <h3>Reproducible Python experiment</h3>
+        <p>The implementation loads the actual prepared CSV, uses an 80/20 <code>GroupShuffleSplit</code> grouped by track ID, scales numeric features where required, one-hot encodes genre for applicable models, and evaluates the test partition once.</p>
+        <div class="implementation-links">
+          <a href="assignment-09.py" download>Download Python source <span>assignment-09.py</span></a>
+          <a href="Assignment_09_Spotify_Proposed_Algorithm.ipynb" download>Download notebook <span>Jupyter / Google Colab</span></a>
+          <a href="https://github.com/eyzaguin/research_project" target="_blank" rel="noreferrer">View source repository <span>GitHub</span></a>
+        </div>
+        <p class="implementation-note">Google Colab or GitHub must contain the full script and CSV path to reproduce this experiment. The repository link is provided; a future push should expose this file at the assignment repository path.</p>
+      </article>
+
+      <article class="algorithm-block">
+        <p class="eyebrow">5. Experimental setup</p>
+        <h3>A-level model requirements</h3>
+        <ul class="requirement-list">
+          <li>Ten or more machine-learning approaches evaluated: 10 named regressors plus the two baselines.</li>
+          <li>Actual test-set metrics used: MAE, RMSE, R², and training time.</li>
+          <li>Identical train/test groups prevent repeated track IDs from crossing partitions.</li>
+          <li>Appropriate comparisons include linear, regularized, polynomial, tree, ensemble, boosting, and genre baselines.</li>
+        </ul>
+        <div class="model-list-grid">
+          <span>Linear Regression</span>
+          <span>Ridge Regression</span>
+          <span>Lasso Regression</span>
+          <span>Elastic Net</span>
+          <span>Polynomial Regression</span>
+          <span>Decision Tree</span>
+          <span>Random Forest</span>
+          <span>Extra Trees</span>
+          <span>Gradient Boosting</span>
+          <span>XGBoost</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <p class="eyebrow">Experimental results</p>
+        <h2 id="results-title">Actual test-set comparison</h2>
+        <p id="results-status" role="status" aria-live="polite">Loading verified model results…</p>
+      </div>
+
+      <div class="rmse-chart" id="rmse-chart" role="img" aria-label="Bar chart comparing test RMSE for the proposed algorithm and comparison models">
+      </div>
+
+      <div class="model-results-wrap">
+        <table class="model-results-table" id="model-results-table">
+          <caption>Actual 80/20 track-ID-grouped regression results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model</th>
+              <th scope="col">MAE ↓</th>
+              <th scope="col">RMSE ↓</th>
+              <th scope="col">R² ↑</th>
+              <th scope="col">Training time (s)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="results-callouts">
+        <article>
+          <span>Proposed method</span>
+          <strong>19.0202</strong>
+          <small>Test RMSE</small>
+        </article>
+        <article>
+          <span>Test R²</span>
+          <strong>0.2633</strong>
+          <small>Explained variation</small>
+        </article>
+        <article>
+          <span>Test MAE</span>
+          <strong>13.9341</strong>
+          <small>Popularity points</small>
+        </article>
+        <article>
+          <span>Compared with genre baseline</span>
+          <strong>−0.1220</strong>
+          <small>RMSE improvement</small>
+        </article>
+      </div>
+
+      <details class="results-accessible">
+        <summary>Accessible text summary</summary>
+        <p id="results-accessible">The proposed method and model comparison will be summarized after results load.</p>
+      </details>
+    </section>
+
+    <section class="discussion-section" aria-labelledby="discussion-title">
+      <div class="discussion-heading">
+        <p class="eyebrow">Analysis and discussion</p>
+        <h2 id="discussion-title">Strengths, trade-offs, and limitations</h2>
+      </div>
+      <div class="discussion-grid">
+        <article>
+          <h3>Main innovation</h3>
+          <p>The innovation is the residual structure: it explicitly preserves a training-derived genre mean and allocates the decision tree to learn departures from that mean instead of forcing the tree to relearn large genre-level differences.</p>
+        </article>
+        <article>
+          <h3>Advantages</h3>
+          <p>It produced the lowest RMSE and highest R² in the executed comparison. It is interpretable, inexpensive to train, clips predictions to 0–100, and combines global genre structure with nonlinear audio corrections.</p>
+        </article>
+        <article>
+          <h3>Limitations</h3>
+          <p>It cannot establish causality. It depends on genre labels and training-set genre means, which may fail for unseen genre values or repeated track–genre observations. Residual training does not account for release timing, marketing, playlist placement, artist recognition, or exposure.</p>
+        </article>
+        <article>
+          <h3>Best conditions</h3>
+          <p>It performed best for this dataset under the evaluated grouped split and when genre means were meaningful and audio features supplied nonlinear residual signals. Its advantage was largest over weak linear and training-mean baselines, while margin over Ridge and Linear models was smaller.</p>
+        </article>
+        <article>
+          <h3>Trade-offs</h3>
+          <p>The decision-tree residual learner can overfit local patterns. The hybrid may not improve every metric in every split, and MAE/RMSE differences between the top models are small enough that additional cross-validation would be appropriate.</p>
+        </article>
+        <article>
+          <h3>Future improvements</h3>
+          <p>Future work should test cross-validation, residual regularization, residual gradient boosting or XGBoost, calibrated blending weights, uncertainty intervals, and subgroup error checks by genre. Artist and release metadata could also be incorporated if available.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="paper-algorithm-section" aria-labelledby="paper-algorithm-title">
+      <p class="eyebrow">Research paper section · IEEE-style structure</p>
+      <h2 id="paper-algorithm-title">Proposed Algorithm</h2>
+      <article>
+        <h3>Problem Definition</h3>
+        <p>Spotify popularity is a numerical outcome affected by audio properties and context not fully represented in the dataset. The objective is to estimate this score while using both genre-level structure and within-genre audio variation [1]–[4].</p>
+      </article>
+      <article>
+        <h3>Architecture and Workflow</h3>
+        <p>The proposed architecture has two stages: (1) a genre-mean anchor calculated only from training records and (2) a decision-tree residual correction fitted to nonlinear deviations in numerical audio features and explicit status. The stages are combined by addition and clipped to the valid output range.</p>
+      </article>
+      <article>
+        <h3>Implementation and Experimental Comparison</h3>
+        <p>The experiment used 113,550 prepared records and kept repeated track IDs in one partition. The resulting test set contained 22,577 records. The proposed hybrid achieved MAE 13.9341, RMSE 19.0202, and R² 0.2633. Ridge regression achieved RMSE 19.1023 and R² 0.2569, while linear regression achieved RMSE 19.1024 and R² 0.2569. The genre-mean baseline achieved RMSE 19.1422 and R² 0.2538. Ten named machine-learning models and both baselines were therefore directly compared.</p>
+      </article>
+      <article>
+        <h3>Conclusions and Contributions</h3>
+        <p>The hybrid is the best-performing tested method by RMSE and R², but it remains a predictive association model. Its contribution is a simple, interpretable two-stage correction that uses genre context before modeling nonlinear audio residuals. The evidence supports it as a strong project-specific candidate, not a universal claim of optimality.</p>
+      </article>
+      <article>
+        <h3>References</h3>
+        <ol class="paper-references">
+          <li>Salganik, M. J., Dodds, P. S., and Watts, D. J., “Experimental study of inequality and unpredictability in an artificial cultural market,” <em>Science</em>, vol. 311, no. 5762, pp. 854–856, 2006. <a href="https://doi.org/10.1126/science.1121066" target="_blank" rel="noreferrer">doi:10.1126/science.1121066</a>.</li>
+          <li>Saragih, 2023. <a href="https://doi.org/10.1080/23270012.2023.2239824" target="_blank" rel="noreferrer">doi:10.1080/23270012.2023.2239824</a>.</li>
+          <li>Herremans, Martens, and Sörensen, 2014. <a href="https://doi.org/10.1080/09298215.2014.881888" target="_blank" rel="noreferrer">doi:10.1080/09298215.2014.881888</a>.</li>
+          <li>Yee and Raheem, 2022. <a href="https://doi.org/10.17485/IJST/v15i36.2332" target="_blank" rel="noreferrer">doi:10.17485/IJST/v15i36.2332</a>.</li>
+        </ol>
+      </article>
+    </section>
+
+    <nav class="assignment-pager">
+      <a href="assignment-08.html">← Previous</a>
+      <a href="assignment-10.html">Next assignment →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <span>TECH*3745*01</span>
+    <span>Applied Data Visualization</span>
+    <a href="index.html#top">Back to home ↑</a>
+  </footer>
+</body>
+</html>
